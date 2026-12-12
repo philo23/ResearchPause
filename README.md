@@ -1,11 +1,13 @@
 ![ResearchPause Preview Screenshot](About/Preview.png)
 
 # Workshop Page
+
 The easiest way to install this mod is by subscribing from the Steam workshop.
 
 https://steamcommunity.com/sharedfiles/filedetails/?id=2348520530
 
 # Getting started developing
+
 If you want to try building this mod yourself here are some steps to get you started:
 
 - For easiest setup, clone into `steamapps\common\RimWorld\Mods\ResearchPause`
@@ -18,4 +20,5 @@ If you want to try building this mod yourself here are some steps to get you sta
 If you cloned this into the mods folder this should be all setup to enable this mod in RimWorld.
 
 ## Tip for quick debugging
+
 - To quickly test in-game, setup the Debug start options to point to your `RimWorld.exe` and add `-quicktest` to the command line arguments.
