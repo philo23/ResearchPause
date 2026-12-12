@@ -7,9 +7,17 @@ namespace ResearchPause
     {
         private readonly ResearchPauseSettings settings;
 
+        /// <summary>
+        /// The loaded settings, or null if this mod class was never constructed.
+        /// Patches must treat null as "feature disabled" rather than throwing,
+        /// since a throwing Window.PreOpen prefix breaks every window in the game.
+        /// </summary>
+        public static ResearchPauseSettings Settings { get; private set; }
+
         public ResearchPauseMod(ModContentPack content) : base(content)
         {
             settings = GetSettings<ResearchPauseSettings>();
+            Settings = settings;
         }
 
         public override void DoSettingsWindowContents(Rect inRect)

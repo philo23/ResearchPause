@@ -20,10 +20,7 @@ namespace ResearchPause
     {
         private static void Prefix(bool doCompletionDialog)
         {
-            if (!LoadedModManager
-                .GetMod<ResearchPauseMod>()
-                .GetSettings<ResearchPauseSettings>()
-                .pauseOnResearchFinished)
+            if (!(ResearchPauseMod.Settings?.pauseOnResearchFinished ?? false))
             {
                 return;
             }
@@ -35,20 +32,20 @@ namespace ResearchPause
         }
     }
 
+    // These two patches run for every window in the game (including the main
+    // menu and the debug log), so they must never throw: check the window type
+    // first and treat missing settings as disabled.
     [HarmonyPatch(typeof(Window), nameof(Window.PreOpen))]
     internal class Patch_Window_PreOpen
     {
         private static void Prefix(Window __instance)
         {
-            if (!LoadedModManager
-                .GetMod<ResearchPauseMod>()
-                .GetSettings<ResearchPauseSettings>()
-                .pauseOnResearchWindowOpen)
+            if (!(__instance is MainTabWindow_Research))
             {
                 return;
             }
 
-            if (__instance is MainTabWindow_Research)
+            if (ResearchPauseMod.Settings?.pauseOnResearchWindowOpen ?? false)
             {
                 TickManager_Helper.PauseIfUnpaused();
             }
@@ -60,15 +57,12 @@ namespace ResearchPause
     {
         private static void Prefix(Window __instance)
         {
-            if (!LoadedModManager
-                .GetMod<ResearchPauseMod>()
-                .GetSettings<ResearchPauseSettings>()
-                .pauseOnResearchWindowOpen)
+            if (!(__instance is MainTabWindow_Research))
             {
                 return;
             }
 
-            if (__instance is MainTabWindow_Research)
+            if (ResearchPauseMod.Settings?.pauseOnResearchWindowOpen ?? false)
             {
                 TickManager_Helper.UnpausedIfPaused();
             }
