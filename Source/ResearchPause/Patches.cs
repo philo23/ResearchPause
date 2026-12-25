@@ -15,57 +15,26 @@ namespace ResearchPause
         }
     }
 
-    [HarmonyPatch(typeof(ResearchManager), "FinishProject")]
-    internal class Patch_ResearchManager_FinishProject
+    [HarmonyPatch(typeof(ResearchManager), nameof(ResearchManager.FinishProject))]
+    internal static class Patch_ResearchManager_FinishProject
     {
-        private static void Prefix(bool doCompletionDialog)
+        private static void Prefix()
         {
-            if (!(ResearchPauseMod.Settings?.pauseOnResearchFinished ?? false))
+            if (Current.ProgramState == ProgramState.Playing &&
+                ResearchPauseMod.Settings?.pauseOnResearchFinished == true)
             {
-                return;
-            }
-
-            if (Current.ProgramState == ProgramState.Playing)
-            {
-                TickManager_Helper.PauseIfUnpaused();
+                Current.Game?.tickManager?.Pause();
             }
         }
     }
 
-    // These two patches run for every window in the game (including the main
-    // menu and the debug log), so they must never throw: check the window type
-    // first and treat missing settings as disabled.
-    [HarmonyPatch(typeof(Window), nameof(Window.PreOpen))]
-    internal class Patch_Window_PreOpen
+    [HarmonyPatch(typeof(MainTabWindow_Research), nameof(MainTabWindow_Research.PreOpen))]
+    internal static class Patch_Research_PreOpen
     {
-        private static void Prefix(Window __instance)
+        private static void Prefix(MainTabWindow_Research __instance)
         {
-            if (!(__instance is MainTabWindow_Research))
-            {
-                return;
-            }
-
-            if (ResearchPauseMod.Settings?.pauseOnResearchWindowOpen ?? false)
-            {
-                TickManager_Helper.PauseIfUnpaused();
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(Window), nameof(Window.PreClose))]
-    internal class Patch_Window_PreClose
-    {
-        private static void Prefix(Window __instance)
-        {
-            if (!(__instance is MainTabWindow_Research))
-            {
-                return;
-            }
-
-            if (ResearchPauseMod.Settings?.pauseOnResearchWindowOpen ?? false)
-            {
-                TickManager_Helper.UnpausedIfPaused();
-            }
+            // RimWorld reuses this window, so refresh the flag on every open.
+            __instance.forcePause = ResearchPauseMod.Settings?.pauseOnResearchWindowOpen ?? false;
         }
     }
 }
