@@ -20,11 +20,11 @@ namespace ResearchPause
             var listingStandard = new Listing_Standard();
             listingStandard.Begin(inRect);
             listingStandard.CheckboxLabeled(
-                "Automatically pause when a pawn finishes researching",
+                "Pause when research finishes",
                 ref Settings.pauseOnResearchFinished
             );
             listingStandard.CheckboxLabeled(
-                "Automatically pause while Research window is open",
+                "Pause while the Research tab is open",
                 ref Settings.pauseOnResearchWindowOpen
             );
             listingStandard.End();
